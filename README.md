@@ -13,7 +13,7 @@ npm run dev
 ```
 
 - `/`: map, no pins.
-- `/?fix`: pins A, B and C render. This gives `<a2ui-googlemap>` Lit's default shadow-DOM render root back (see `src/main.js`).
+- `/?fix` (or tick the checkbox on the page): pins A, B and C render. This gives `<a2ui-googlemap>` Lit's default shadow-DOM render root back (see `src/main.js`).
 - `npm install @googlemaps/a2ui@0.1.11`, then `/`: pins render.
 
 ## Cause

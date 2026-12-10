@@ -30,7 +30,7 @@ renderer.processResponse([
   }),
 ]);
 
-// Open the page with ?fix to give <a2ui-googlemap> Lit's default (shadow DOM) render
+// With ?fix (the checkbox on the page), give <a2ui-googlemap> Lit's default (shadow DOM) render
 // root back, instead of the light-DOM one A2uiLitElement uses since @a2ui/web_core 0.11.
 // The pins then render. `new A2UIRenderer()` above has registered the element.
 const fix = new URLSearchParams(location.search).has("fix");
@@ -38,8 +38,15 @@ if (fix) {
   customElements.get("a2ui-googlemap").prototype.createRenderRoot = LitElement.prototype.createRenderRoot;
 }
 document.querySelector("#status").textContent = fix
-  ? "With the shadow-root workaround (?fix): pins A, B and C render."
-  : "Without the workaround: map renders, pins A, B and C don't. Add ?fix to the URL to compare.";
+  ? "With the workaround: pins A, B and C render."
+  : "Without the workaround (as shipped in 0.1.12): the map renders, pins A, B and C don't.";
+
+// The workaround has to be in place before <a2ui-googlemap> is created, so the toggle reloads.
+const toggle = document.querySelector("#fix");
+toggle.checked = fix;
+toggle.addEventListener("change", () => {
+  location.search = toggle.checked ? "?fix" : "";
+});
 
 const providers = document.createElement("maui-providers");
 const surface = document.createElement("a2ui-surface");
