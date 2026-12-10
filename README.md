@@ -2,6 +2,8 @@
 
 `GoogleMap` draws the map but none of its place pins on `@googlemaps/a2ui` 0.1.12. They render on 0.1.11.
 
+Live: https://nilsingwersen.github.io/a2ui-googlemap-pins-repro/ (no pins) and https://nilsingwersen.github.io/a2ui-googlemap-pins-repro/?fix (pins).
+
 ## Run
 
 ```sh
